@@ -2,16 +2,16 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { getDriveClient } from "@/lib/googleDrive";
+import { getDriveClient, extractDriveFileId, fetchDriveThumbnail } from "@/lib/googleDrive";
 
 export const dynamic = "force-dynamic";
 
-// Melayani isi file dokumen tahap progres untuk pratinjau inline (thumbnail
-// dan modal) di spreadsheet progres camaba. Pola sama dengan proxy dokumen
-// pemberkasan: file diidentifikasi lewat id baris ProgresSantri (?record=),
-// byte diambil lewat Drive API karena webViewLink adalah halaman HTML dan
-// file tidak di-share publik. Tambahkan ?download=1 supaya file benar-benar
-// terunduh (Content-Disposition: attachment) dengan nama file aslinya.
+const REDIRECT_HOSTS = new Set([
+  "drive.google.com",
+  "drive.usercontent.google.com",
+  "res.cloudinary.com",
+]);
+
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const session = await getServerSession(authOptions);
@@ -20,6 +20,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const { searchParams } = new URL(req.url);
     const recordId = searchParams.get("record") || "";
     const download = searchParams.get("download") === "1";
+    const thumb = searchParams.get("thumb") === "1";
     if (!recordId) {
       return new NextResponse("Record tidak ditemukan", { status: 400 });
     }
@@ -30,42 +31,36 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       select: { santriId: true, fileUrl: true },
     });
 
-    if (!record || record.santriId !== resolvedParams.id) {
+    if (!record || record.santriId !== resolvedParams.id || !record.fileUrl) {
       return new NextResponse("No dokumen", { status: 404 });
     }
 
-    const docUrl = record.fileUrl;
-    if (!docUrl) {
-      return new NextResponse("No dokumen", { status: 404 });
-    }
-
-    let fileId: string | null = null;
-    const match = docUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    if (match) {
-      fileId = match[1];
-    } else {
-      const match2 = docUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (match2) fileId = match2[1];
-    }
+    const fileId = extractDriveFileId(record.fileUrl);
 
     if (!fileId) {
-      // URL bukan Drive hanya boleh di-redirect bila host-nya diizinkan.
-      // Tanpa allowlist ini, URL sembarang dari isian form akan me-redirect
-      // admin yang membuka dokumen ke situs phishing (open redirect).
-      const REDIRECT_HOSTS = new Set([
-        "drive.google.com",
-        "drive.usercontent.google.com",
-        "res.cloudinary.com",
-      ]);
       try {
-        const target = new URL(docUrl);
+        const target = new URL(record.fileUrl);
         if (target.protocol === "https:" && REDIRECT_HOSTS.has(target.hostname)) {
           return NextResponse.redirect(target.toString());
         }
       } catch {
-        /* URL tidak valid -> 404 di bawah */
+        /* URL tidak valid -> 404 */
       }
       return new NextResponse("No dokumen", { status: 404 });
+    }
+
+    if (thumb && !download) {
+      const thumbRes = await fetchDriveThumbnail(fileId);
+      if (!thumbRes) {
+        return new NextResponse("Thumbnail unavailable", { status: 415 });
+      }
+      return new NextResponse(new Uint8Array(thumbRes.buffer), {
+        status: 200,
+        headers: {
+          "Content-Type": thumbRes.contentType,
+          "Cache-Control": "private, max-age=86400",
+        },
+      });
     }
 
     const drive = getDriveClient();
@@ -96,7 +91,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       status: 200,
       headers: {
         "Content-Type": mimeType,
-        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        "Cache-Control": "private, max-age=3600",
       },
     });
   } catch (error: unknown) {

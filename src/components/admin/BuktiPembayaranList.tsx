@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { CheckCircle2, XCircle, MessageCircle, ExternalLink, FileText, X, Loader2 } from "lucide-react";
 import { konfirmasiBuktiPembayaran, tolakBuktiPembayaran } from "@/app/admin/(dashboard)/pembayaran/actions";
+import Swal from "sweetalert2";
 
 export type BuktiPembayaranItem = {
   id: string;
@@ -22,10 +23,10 @@ const fmt = (num: number) => `Rp ${num.toLocaleString("id-ID")}`;
 
 function statusBadge(status: string | null) {
   if (status === "DITERIMA")
-    return <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">Diterima</span>;
+    return <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full">Diterima</span>;
   if (status === "DITOLAK")
-    return <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold rounded-full">Ditolak</span>;
-  return <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Menunggu Konfirmasi</span>;
+    return <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-bold rounded-full">Ditolak</span>;
+  return <span className="px-2 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full">Menunggu Konfirmasi</span>;
 }
 
 export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranItem[] }) {
@@ -88,14 +89,24 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
   }, [previewItem, closePreview]);
 
   const handleKonfirmasi = async (item: BuktiPembayaranItem) => {
-    if (!window.confirm(`Konfirmasi bukti pembayaran ${item.namaLengkap} (${item.noPendaftaran})? Tagihan booking akan ditandai LUNAS.`)) return;
+    const confirm = await Swal.fire({
+      title: "Konfirmasi Bukti Pembayaran?",
+      text: `Konfirmasi bukti pembayaran ${item.namaLengkap} (${item.noPendaftaran})? Tagihan booking akan ditandai LUNAS.`,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonColor: "#4A7C59",
+      confirmButtonText: "Ya, Konfirmasi",
+      cancelButtonText: "Batal",
+    });
+    if (!confirm.isConfirmed) return;
     setBusyId(item.id);
     try {
       const res = await konfirmasiBuktiPembayaran(item.id);
       if (!res.success) {
-        alert(res.error || "Gagal mengonfirmasi bukti.");
-      } else if (previewItem?.id === item.id) {
-        closePreview();
+        Swal.fire("Gagal", res.error || "Gagal mengonfirmasi bukti.", "error");
+      } else {
+        Swal.fire({ title: "Terkonfirmasi!", icon: "success", timer: 1600, showConfirmButton: false, toast: true, position: "top-end" });
+        if (previewItem?.id === item.id) closePreview();
       }
     } finally {
       setBusyId(null);
@@ -103,14 +114,24 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
   };
 
   const handleTolak = async (item: BuktiPembayaranItem) => {
-    if (!window.confirm(`Tolak bukti pembayaran ${item.namaLengkap} (${item.noPendaftaran})? Santri perlu dihubungi via WhatsApp untuk mengunggah ulang / menjelaskan.`)) return;
+    const confirm = await Swal.fire({
+      title: "Tolak Bukti Pembayaran?",
+      text: `Tolak bukti pembayaran ${item.namaLengkap} (${item.noPendaftaran})? Camaba perlu dihubungi via WhatsApp untuk mengunggah ulang.`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#A63D40",
+      confirmButtonText: "Ya, Tolak",
+      cancelButtonText: "Batal",
+    });
+    if (!confirm.isConfirmed) return;
     setBusyId(item.id);
     try {
       const res = await tolakBuktiPembayaran(item.id);
       if (!res.success) {
-        alert(res.error || "Gagal menolak bukti.");
-      } else if (previewItem?.id === item.id) {
-        closePreview();
+        Swal.fire("Gagal", res.error || "Gagal menolak bukti.", "error");
+      } else {
+        Swal.fire({ title: "Bukti Ditolak", icon: "info", timer: 1600, showConfirmButton: false, toast: true, position: "top-end" });
+        if (previewItem?.id === item.id) closePreview();
       }
     } finally {
       setBusyId(null);
@@ -127,8 +148,8 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
 
   return (
     <>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-primary-light/20 shadow-sm overflow-hidden">
-        <div className="px-5 py-4 border-b border-primary-light/20 flex items-center justify-between gap-3">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-primary-light/20 dark:border-gray-800 shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-primary-light/20 dark:border-gray-800 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-heading font-bold text-text-primary dark:text-gray-100">Bukti Transfer Booking (Tahap 1)</h2>
             <p className="text-xs text-text-secondary dark:text-gray-400 mt-0.5">
@@ -136,13 +157,13 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
             </p>
           </div>
           {menunggu > 0 && (
-            <span className="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full whitespace-nowrap">
+            <span className="px-3 py-1 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full whitespace-nowrap">
               {menunggu} menunggu
             </span>
           )}
         </div>
 
-        <div className="divide-y divide-primary-light/10">
+        <div className="divide-y divide-primary-light/10 dark:divide-gray-800">
           {items.map((item) => {
             const isMenunggu =
               item.buktiPembayaranStatus !== "DITERIMA" && item.buktiPembayaranStatus !== "DITOLAK";
@@ -186,7 +207,7 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
                     <span className="text-xs text-text-secondary">{item.noPendaftaran}</span>
                     <span className="text-xs text-text-secondary">· {item.gelombangNama}</span>
                     {!item.isVerified && (
-                      <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-bold rounded-full">Belum terverifikasi</span>
+                      <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-bold rounded-full">Belum terverifikasi</span>
                     )}
                     {statusBadge(item.buktiPembayaranStatus)}
                   </div>
@@ -207,7 +228,7 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
                   <button
                     type="button"
                     onClick={() => openPreview(item)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-primary border border-primary-light/50 rounded-lg hover:bg-primary-bg transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-primary dark:text-primary-light border border-primary-light/50 dark:border-gray-700 rounded-lg hover:bg-primary/10 transition-colors"
                   >
                     <ExternalLink size={14} /> Lihat Bukti
                   </button>
@@ -215,7 +236,7 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
                     href={`https://wa.me/${item.noWaSantri}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-emerald-700 border border-emerald-200 rounded-lg hover:bg-emerald-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
                   >
                     <MessageCircle size={14} /> WA Santri
                   </a>
@@ -233,7 +254,7 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
                         type="button"
                         disabled={busy}
                         onClick={() => handleTolak(item)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors disabled:opacity-50"
                       >
                         <XCircle size={14} /> Tolak
                       </button>

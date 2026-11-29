@@ -33,14 +33,18 @@ export default async function MasterPembayaranPage({ searchParams }: { searchPar
   });
 
   return (
-    <div className="space-y-4 md:space-y-6 pb-20">
-      <div className="flex items-start gap-4 mb-8">
-        <Link href={`/admin/pembayaran${periodeId ? `?periodeId=${periodeId}` : ''}`} className="p-2 border border-primary-light/40 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900 text-text-primary dark:text-gray-100 hover:bg-bg-cream dark:bg-gray-800 transition-colors mt-1 shadow-sm">
-          <ArrowLeft size={20} />
+    <div className="max-w-6xl mx-auto space-y-5 pb-12">
+      <div className="flex items-start gap-3">
+        <Link
+          href={`/admin/pembayaran${periodeId ? `?periodeId=${periodeId}` : ''}`}
+          aria-label="Kembali ke Spreadsheet Pembayaran"
+          className="p-2 border border-primary-light/40 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-900 text-text-primary dark:text-gray-100 hover:bg-bg-cream dark:hover:bg-gray-800 transition-colors mt-0.5 shadow-xs shrink-0"
+        >
+          <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-heading font-bold text-text-primary dark:text-gray-100">Master Paket Pembayaran</h1>
-          <p className="text-text-secondary dark:text-gray-400 mt-1">Kelola master paket periode <span className="font-bold text-primary">{activePeriode?.nama}</span></p>
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-text-primary dark:text-gray-100">Master Paket Pembayaran</h1>
+          <p className="text-sm text-text-secondary dark:text-gray-400 mt-0.5">Kelola master paket periode <span className="font-bold text-primary dark:text-primary-light">{activePeriode?.nama}</span></p>
         </div>
       </div>
 

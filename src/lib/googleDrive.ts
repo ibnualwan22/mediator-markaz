@@ -1,10 +1,24 @@
 import { google } from "googleapis";
 import { Readable } from "stream";
 
+type CachedThumb = {
+  buffer: Buffer;
+  contentType: string;
+  ts: number;
+};
+
+const THUMB_CACHE_MAX = 300;
+const THUMB_CACHE_TTL_MS = 10 * 60 * 1000; // 10 menit
+const thumbCache = new Map<string, CachedThumb>();
+
+let cachedOAuth2Client: InstanceType<typeof google.auth.OAuth2> | null = null;
+let cachedCredKey = "";
+
 /**
- * Initializes and returns the Google Drive API client
+ * Returns a reused OAuth2 client so access tokens are cached across requests
+ * instead of minting a brand new OAuth token for every thumbnail fetch.
  */
-export function getDriveClient() {
+export function getDriveOAuth2Client() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
@@ -12,10 +26,107 @@ export function getDriveClient() {
     throw new Error("Missing Google Drive credentials in environment variables. Please check GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and GOOGLE_REFRESH_TOKEN.");
   }
 
-  const oauth2Client = new google.auth.OAuth2(clientId, clientSecret, "https://developers.google.com/oauthplayground");
-  oauth2Client.setCredentials({ refresh_token: refreshToken });
+  const key = `${clientId}:${refreshToken.slice(-8)}`;
+  if (!cachedOAuth2Client || cachedCredKey !== key) {
+    const oauth2Client = new google.auth.OAuth2(clientId, clientSecret, "https://developers.google.com/oauthplayground");
+    oauth2Client.setCredentials({ refresh_token: refreshToken });
+    cachedOAuth2Client = oauth2Client;
+    cachedCredKey = key;
+  }
 
-  return google.drive({ version: "v3", auth: oauth2Client });
+  return cachedOAuth2Client;
+}
+
+/**
+ * Initializes and returns the Google Drive API client
+ */
+export function getDriveClient() {
+  return google.drive({ version: "v3", auth: getDriveOAuth2Client() });
+}
+
+/**
+ * Extract Google Drive fileId from standard Drive URLs.
+ */
+export function extractDriveFileId(url: string): string | null {
+  const m1 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m1) return m1[1];
+  const m2 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (m2) return m2[1];
+  return null;
+}
+
+/**
+ * Fetch a lightweight (~5-15 KB) thumbnail for a Google Drive file (images & PDFs)
+ * using Drive's pre-generated thumbnailLink + in-memory LRU cache.
+ * Falls back to full image bytes only if thumbnailLink is unavailable for an image.
+ * Returns null if the file is non-image (e.g. PDF) with no generated thumbnail.
+ */
+export async function fetchDriveThumbnail(fileId: string): Promise<{ buffer: Buffer; contentType: string } | null> {
+  const cached = thumbCache.get(fileId);
+  if (cached && Date.now() - cached.ts < THUMB_CACHE_TTL_MS) {
+    return { buffer: cached.buffer, contentType: cached.contentType };
+  }
+
+  const oauth2Client = getDriveOAuth2Client();
+  const drive = google.drive({ version: "v3", auth: oauth2Client });
+
+  const meta = await drive.files.get({
+    fileId,
+    fields: "mimeType, thumbnailLink",
+    supportsAllDrives: true,
+  });
+
+  const mimeType = meta.data.mimeType || "application/octet-stream";
+  const thumbnailLink = meta.data.thumbnailLink;
+
+  let result: { buffer: Buffer; contentType: string } | null = null;
+
+  if (thumbnailLink) {
+    // Request a compact 240px thumbnail for fast scroll & crisp retina preview
+    const compactUrl = thumbnailLink.replace(/=s\d+$/, "=s240");
+    try {
+      let resp = await fetch(compactUrl);
+      if (!resp.ok) {
+        const tokenRes = await oauth2Client.getAccessToken();
+        if (tokenRes?.token) {
+          resp = await fetch(compactUrl, {
+            headers: { Authorization: `Bearer ${tokenRes.token}` },
+          });
+        }
+      }
+      if (resp.ok) {
+        const ab = await resp.arrayBuffer();
+        result = {
+          buffer: Buffer.from(ab),
+          contentType: resp.headers.get("content-type") || "image/jpeg",
+        };
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+
+  // Fallback for images when Drive hasn't generated thumbnailLink yet
+  if (!result && mimeType.startsWith("image/")) {
+    const res = await drive.files.get(
+      { fileId, alt: "media", supportsAllDrives: true },
+      { responseType: "arraybuffer" }
+    );
+    result = {
+      buffer: Buffer.from(res.data as ArrayBuffer),
+      contentType: mimeType,
+    };
+  }
+
+  if (result) {
+    if (thumbCache.size >= THUMB_CACHE_MAX) {
+      const oldestKey = thumbCache.keys().next().value;
+      if (oldestKey) thumbCache.delete(oldestKey);
+    }
+    thumbCache.set(fileId, { ...result, ts: Date.now() });
+  }
+
+  return result;
 }
 
 /**

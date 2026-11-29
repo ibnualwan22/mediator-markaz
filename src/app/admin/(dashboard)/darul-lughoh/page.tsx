@@ -56,10 +56,10 @@ export default async function DarulLughohPage({ searchParams }: { searchParams: 
   }) : [];
 
   return (
-    <div className="space-y-4 md:space-y-6">
+    <div className="space-y-4 min-w-0 w-full">
       <div>
-        <h1 className="text-2xl md:text-3xl font-heading font-bold text-text-primary dark:text-gray-100">Daurah Lughoh Management</h1>
-        <p className="text-text-secondary dark:text-gray-400 mt-1">Atur Penempatan Level, Pembayaran, dan Hasil Ujian DL.</p>
+        <h1 className="text-2xl sm:text-3xl font-heading font-bold text-text-primary dark:text-gray-100">Manajemen Dauroh Lughoh</h1>
+        <p className="text-sm text-text-secondary dark:text-gray-400 mt-0.5">Atur penempatan level, pembayaran, dan hasil ujian Dauroh Lughoh.</p>
       </div>
 
       <SpreadsheetDarulLughoh
