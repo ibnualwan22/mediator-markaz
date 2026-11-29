@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, memo } from "react";
+import { createPortal } from "react-dom";
 import { X, Loader2, ExternalLink, Download, FileText } from "lucide-react";
 
 /**
@@ -124,7 +125,6 @@ function DokumenPreviewInner({
           type="button"
           onClick={openPreview}
           title={triggerTitle ?? `Lihat pratinjau ${title}`}
-          style={{ contain: "strict" }}
           className={`relative overflow-hidden bg-primary/5 dark:bg-gray-800 ${className ?? ""}`}
         >
           {thumbFailed ? (
@@ -154,88 +154,91 @@ function DokumenPreviewInner({
         </button>
       )}
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
-          onClick={close}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Pratinjau ${title}`}
-        >
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-primary-light/20 dark:border-gray-800 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70"
+            onClick={close}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Pratinjau ${title}`}
           >
-            <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-primary-light/20 dark:border-gray-800">
-              <div className="min-w-0">
-                <p className="font-semibold text-text-primary dark:text-gray-100 truncate">{title}</p>
-                <p className="text-xs text-text-secondary dark:text-gray-400">
-                  Pratinjau dokumen — tanpa pindah ke Google Drive
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={close}
-                aria-label="Tutup pratinjau"
-                title="Tutup (Esc)"
-                className="shrink-0 w-9 h-9 flex items-center justify-center rounded-full text-text-secondary dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-text-primary dark:hover:text-gray-100 transition-colors"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="flex-1 min-h-0 bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-auto">
-              {loading ? (
-                <span className="flex items-center gap-2 py-16 text-text-secondary dark:text-gray-400">
-                  <Loader2 size={20} className="animate-spin" /> Memuat dokumen…
-                </span>
-              ) : error || !blobUrl ? (
-                <span className="py-16 px-6 text-sm text-danger text-center">
-                  {error || "Dokumen tidak dapat dimuat."}
-                </span>
-              ) : isImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={blobUrl}
-                  alt={title}
-                  className="max-w-full max-h-[65vh] w-auto h-auto object-contain"
-                />
-              ) : isPdf ? (
-                <iframe
-                  src={blobUrl}
-                  title={title}
-                  className="w-full h-[65vh] bg-white"
-                />
-              ) : (
-                <span className="py-16 px-6 text-sm text-text-secondary dark:text-gray-400 text-center">
-                  Format dokumen ini tidak bisa dipratinjau. Silakan unduh untuk melihatnya.
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between gap-2 flex-wrap px-5 py-3 border-t border-primary-light/20 dark:border-gray-800">
-              {driveUrl ? (
-                <a
-                  href={driveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-primary dark:text-primary-light underline"
+            <div
+              className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-primary-light/20 dark:border-gray-800 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-primary-light/20 dark:border-gray-800">
+                <div className="min-w-0">
+                  <p className="font-semibold text-text-primary dark:text-gray-100 truncate">{title}</p>
+                  <p className="text-xs text-text-secondary dark:text-gray-400">
+                    Pratinjau dokumen — tanpa pindah ke Google Drive
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label="Tutup pratinjau"
+                  title="Tutup (Esc)"
+                  className="shrink-0 w-9 h-9 flex items-center justify-center rounded-full text-text-secondary dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-text-primary dark:hover:text-gray-100 transition-colors"
                 >
-                  <ExternalLink size={14} /> Buka di Drive
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="flex-1 min-h-0 bg-gray-100 dark:bg-gray-950 flex items-center justify-center overflow-auto">
+                {loading ? (
+                  <span className="flex items-center gap-2 py-16 text-text-secondary dark:text-gray-400">
+                    <Loader2 size={20} className="animate-spin" /> Memuat dokumen…
+                  </span>
+                ) : error || !blobUrl ? (
+                  <span className="py-16 px-6 text-sm text-danger text-center">
+                    {error || "Dokumen tidak dapat dimuat."}
+                  </span>
+                ) : isImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={blobUrl}
+                    alt={title}
+                    className="max-w-full max-h-[65vh] w-auto h-auto object-contain"
+                  />
+                ) : isPdf ? (
+                  <iframe
+                    src={blobUrl}
+                    title={title}
+                    className="w-full h-[65vh] bg-white"
+                  />
+                ) : (
+                  <span className="py-16 px-6 text-sm text-text-secondary dark:text-gray-400 text-center">
+                    Format dokumen ini tidak bisa dipratinjau. Silakan unduh untuk melihatnya.
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between gap-2 flex-wrap px-5 py-3 border-t border-primary-light/20 dark:border-gray-800">
+                {driveUrl ? (
+                  <a
+                    href={driveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-primary dark:text-primary-light underline"
+                  >
+                    <ExternalLink size={14} /> Buka di Drive
+                  </a>
+                ) : (
+                  <span />
+                )}
+                <a
+                  href={downloadUrl}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-primary dark:text-primary-light border border-primary-light/50 dark:border-gray-700 rounded-lg hover:bg-primary/10 transition-colors"
+                >
+                  <Download size={14} /> Download
                 </a>
-              ) : (
-                <span />
-              )}
-              <a
-                href={downloadUrl}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-primary dark:text-primary-light border border-primary-light/50 dark:border-gray-700 rounded-lg hover:bg-primary/10 transition-colors"
-              >
-                <Download size={14} /> Download
-              </a>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

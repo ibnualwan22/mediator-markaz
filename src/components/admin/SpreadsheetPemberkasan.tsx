@@ -784,7 +784,7 @@ export default function SpreadsheetPemberkasan({
                 {dokumenPendaftaran.map((dok) => (
                   <th
                     key={dok.field}
-                    className="p-2 border-r border-primary-light/10 dark:border-gray-700 bg-emerald-50/60 dark:bg-emerald-950/30 min-w-[120px] max-w-[145px] align-bottom"
+                    className="p-2 border-r border-primary-light/10 dark:border-gray-700 bg-emerald-50 dark:bg-[#102a21] min-w-[120px] max-w-[145px] align-bottom"
                     title={dok.nama}
                   >
                     <div className="flex justify-between items-start gap-1 text-xs">
@@ -866,7 +866,7 @@ export default function SpreadsheetPemberkasan({
                               : "bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/50"
                           }`}
                         >
-                          <div className="flex flex-col items-center justify-center h-full p-2 gap-1.5" style={{ contain: "layout style" }}>
+                          <div className="flex flex-col items-center justify-center h-full p-2 gap-1.5">
                             {cellLoading ? (
                               <Loader2 size={16} className="animate-spin text-primary" />
                             ) : cellFileUrl ? (
@@ -953,7 +953,7 @@ export default function SpreadsheetPemberkasan({
                           }`}
                         >
                           {record ? (
-                            <div className="flex flex-col items-center justify-between h-full p-2 gap-1.5" style={{ contain: "layout style" }}>
+                            <div className="flex flex-col items-center justify-between h-full p-2 gap-1.5">
                               {cellLoading ? (
                                 <Loader2 size={16} className="animate-spin text-primary" />
                               ) : (
