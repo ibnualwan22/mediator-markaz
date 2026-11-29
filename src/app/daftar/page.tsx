@@ -11,7 +11,7 @@ export default async function DaftarPage() {
   });
 
   return (
-    <div className="min-h-screen bg-bg-cream flex flex-col py-10 px-4 md:py-16">
+    <div className="min-h-screen bg-bg-cream bg-islamic-pattern-rich flex flex-col py-10 px-4 md:py-16">
       <div className="max-w-4xl mx-auto w-full">
           <div className="pt-6 pb-2 text-center relative z-10">
             <h1 className="text-xl md:text-2xl font-heading font-bold text-text-primary mb-1">

@@ -41,10 +41,50 @@
 
 body {
   background-color: var(--background);
+  background-image: url("/patterns/islamic-star-subtle.svg");
+  background-size: 132px 132px;
+  background-repeat: repeat;
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-image: url("/patterns/islamic-star-dark.svg");
+}
+
+/* Seamless Islamic geometric (Rub el Hizb) background patterns */
+.bg-islamic-pattern-rich {
+  background-image: url("/patterns/islamic-star-rich.svg");
+  background-size: 132px 132px;
+  background-repeat: repeat;
+}
+
+.dark .bg-islamic-pattern-rich {
+  background-image: url("/patterns/islamic-star-dark.svg");
+}
+
+.bg-islamic-pattern-subtle {
+  background-image: url("/patterns/islamic-star-subtle.svg");
+  background-size: 132px 132px;
+  background-repeat: repeat;
+}
+
+.dark .bg-islamic-pattern-subtle {
+  background-image: url("/patterns/islamic-star-dark.svg");
+}
+
+.bg-islamic-pattern-on-primary {
+  background-image: url("/patterns/islamic-star-white.svg");
+  background-size: 112px 112px;
+  background-repeat: repeat;
+}
+
+.bg-islamic-pattern-on-dark {
+  background-image: url("/patterns/islamic-star-dark.svg");
+  background-size: 132px 132px;
+  background-repeat: repeat;
 }
 
 h1, h2, h3, h4, h5, h6 {

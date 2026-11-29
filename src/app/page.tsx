@@ -32,14 +32,7 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-bg-cream pt-20 pb-28 md:pt-32 md:pb-40">
-          {/* Ornamen Latar - Subtle */}
-          <div className="absolute top-0 right-0 opacity-5 pointer-events-none transform translate-x-1/3 -translate-y-1/4">
-            <svg width="400" height="400" viewBox="0 0 100 100" className="text-primary fill-current">
-              <path d="M50 0L62 38L100 50L62 62L50 100L38 62L0 50L38 38Z" />
-            </svg>
-          </div>
-          
+        <section className="relative overflow-hidden bg-bg-cream bg-islamic-pattern-rich pt-20 pb-28 md:pt-32 md:pb-40">
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-3xl mx-auto text-center space-y-8">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary-light/50 bg-primary/5 text-primary text-sm font-medium mb-4">
@@ -75,7 +68,7 @@ export default function Home() {
         </section>
 
         {/* Info Cards Section */}
-        <section className="py-20 bg-background" id="tentang">
+        <section className="py-20 bg-background bg-islamic-pattern-subtle" id="tentang">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-3 gap-8">
               <div className="bg-bg-cream rounded-2xl p-8 border border-primary-light/20 hover:border-primary/40 transition-colors group">
@@ -114,7 +107,7 @@ export default function Home() {
       </main>
 
       {/* Footer Minimalis */}
-      <footer className="bg-text-primary text-bg-cream py-12 border-t-4 border-primary">
+      <footer className="bg-text-primary bg-islamic-pattern-on-dark text-bg-cream py-12 border-t-4 border-primary">
         <div className="container mx-auto px-4 text-center space-y-4">
           <div className="font-heading font-bold text-2xl text-primary-light">Markaz Arabiyah</div>
           <p className="text-sm text-text-secondary max-w-md mx-auto">

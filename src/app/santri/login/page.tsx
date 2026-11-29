@@ -39,18 +39,13 @@ export default function SantriLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-cream flex items-center justify-center p-4">
+    <div className="min-h-screen bg-bg-cream bg-islamic-pattern-rich flex items-center justify-center p-4">
       <div className="max-w-md w-full">
         {/* Card */}
         <div className="bg-white rounded-3xl shadow-xl border border-primary-light/20 overflow-hidden">
           {/* Header */}
           <div className="bg-gradient-to-br from-primary via-primary to-primary-light px-8 py-10 text-center relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-              <svg className="w-full h-full" viewBox="0 0 200 200" preserveAspectRatio="none">
-                <circle cx="150" cy="30" r="80" fill="currentColor" />
-                <circle cx="30" cy="170" r="60" fill="currentColor" />
-              </svg>
-            </div>
+            <div aria-hidden="true" className="absolute inset-0 bg-islamic-pattern-on-primary pointer-events-none" />
             <div className="absolute top-4 right-4 text-white/20">
               <Sparkles size={24} />
             </div>

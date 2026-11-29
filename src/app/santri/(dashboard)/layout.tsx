@@ -20,7 +20,7 @@ export default async function SantriDashboardLayout({
   });
 
   return (
-    <div className="min-h-screen bg-bg-cream flex">
+    <div className="min-h-screen bg-bg-cream bg-islamic-pattern-subtle flex">
       <SantriSidebar nama={session.nama} nis={session.nis} foto={santri?.fotoProfil || null} />
 
       {/* Main Content - responsive padding */}

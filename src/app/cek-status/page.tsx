@@ -83,7 +83,7 @@ export default function CekStatusPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-bg-cream py-8 px-2 sm:py-10 sm:px-4">
+        <div className="min-h-screen bg-bg-cream bg-islamic-pattern-rich py-8 px-2 sm:py-10 sm:px-4">
           <div className="max-w-3xl mx-auto">
             <p className="text-text-secondary">Memuat...</p>
           </div>
@@ -172,7 +172,7 @@ function CekStatusInner() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-cream py-8 px-2 sm:py-10 sm:px-4">
+    <div className="min-h-screen bg-bg-cream bg-islamic-pattern-rich py-8 px-2 sm:py-10 sm:px-4">
       <div className="max-w-3xl mx-auto">
         <Link
           href="/"

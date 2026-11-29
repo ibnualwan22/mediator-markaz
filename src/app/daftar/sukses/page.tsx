@@ -28,15 +28,11 @@ export default async function PendaftaranSuksesPage({ searchParams }: { searchPa
   const adaBukti = Boolean(santri.fileBuktiPembayaran);
 
   return (
-    <div className="min-h-screen bg-bg-cream flex flex-col items-center justify-center p-4 py-12">
+    <div className="min-h-screen bg-bg-cream bg-islamic-pattern-rich flex flex-col items-center justify-center p-4 py-12">
       <div className="max-w-2xl w-full bg-white rounded-3xl shadow-lg border border-primary-light/20 overflow-hidden">
         {/* Header */}
         <div className="bg-primary px-8 py-10 text-center relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M0 100 L 100 0 L 100 10 L 10 100 Z" fill="currentColor" />
-            </svg>
-          </div>
+          <div aria-hidden="true" className="absolute inset-0 bg-islamic-pattern-on-primary pointer-events-none" />
           <CheckCircle2 size={80} className="text-white mx-auto mb-4 relative z-10" />
           <h1 className="text-3xl font-heading font-bold text-white relative z-10">Pendaftaran Berhasil!</h1>
           <p className="text-primary-bg/90 mt-2 relative z-10">

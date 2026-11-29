@@ -38,14 +38,10 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-cream dark:bg-gray-950 flex items-center justify-center p-4 transition-colors">
+    <div className="min-h-screen bg-bg-cream bg-islamic-pattern-rich dark:bg-gray-950 flex items-center justify-center p-4 transition-colors">
       <div className="max-w-md w-full bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-primary-light/20 dark:border-gray-800 overflow-hidden">
-        <div className="bg-primary px-6 py-8 sm:px-8 sm:py-10 text-center relative">
-          <div className="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
-            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M0 100 L 100 0 L 100 50 L 50 100 Z" fill="currentColor" />
-            </svg>
-          </div>
+        <div className="bg-primary px-6 py-8 sm:px-8 sm:py-10 text-center relative overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-0 bg-islamic-pattern-on-primary pointer-events-none" />
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm border border-white/20 overflow-hidden relative z-10">
             <Image src="/logo-mediator.png" alt="Logo Markaz Arabiyah" width={64} height={64} className="object-cover" />
           </div>

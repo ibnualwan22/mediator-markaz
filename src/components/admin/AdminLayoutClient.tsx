@@ -89,7 +89,7 @@ export default function AdminLayoutClient({
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen w-full bg-bg-cream dark:bg-gray-950 flex text-text-primary dark:text-gray-100 transition-colors overflow-x-clip">
+      <div className="min-h-screen w-full bg-bg-cream bg-islamic-pattern-subtle dark:bg-gray-950 flex text-text-primary dark:text-gray-100 transition-colors overflow-x-clip">
         {/* Mobile Backdrop */}
         {isSidebarOpen && (
           <div
