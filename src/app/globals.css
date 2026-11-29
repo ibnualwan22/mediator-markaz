@@ -41,8 +41,8 @@
 
 body {
   background-color: var(--background);
-  background-image: url("/patterns/islamic-star-subtle.svg");
-  background-size: 132px 132px;
+  background-image: url("/patterns/islamic-lattice-subtle.webp");
+  background-size: 256px 254px;
   background-repeat: repeat;
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -51,39 +51,39 @@ body {
 }
 
 .dark body {
-  background-image: url("/patterns/islamic-star-dark.svg");
+  background-image: url("/patterns/islamic-lattice-dark.webp");
 }
 
-/* Seamless Islamic geometric (Rub el Hizb) background patterns */
+/* Seamless Islamic geometric lattice background patterns */
 .bg-islamic-pattern-rich {
-  background-image: url("/patterns/islamic-star-rich.svg");
-  background-size: 132px 132px;
+  background-image: url("/patterns/islamic-lattice-rich.webp");
+  background-size: 256px 254px;
   background-repeat: repeat;
 }
 
 .dark .bg-islamic-pattern-rich {
-  background-image: url("/patterns/islamic-star-dark.svg");
+  background-image: url("/patterns/islamic-lattice-dark.webp");
 }
 
 .bg-islamic-pattern-subtle {
-  background-image: url("/patterns/islamic-star-subtle.svg");
-  background-size: 132px 132px;
+  background-image: url("/patterns/islamic-lattice-subtle.webp");
+  background-size: 256px 254px;
   background-repeat: repeat;
 }
 
 .dark .bg-islamic-pattern-subtle {
-  background-image: url("/patterns/islamic-star-dark.svg");
+  background-image: url("/patterns/islamic-lattice-dark.webp");
 }
 
 .bg-islamic-pattern-on-primary {
-  background-image: url("/patterns/islamic-star-white.svg");
-  background-size: 112px 112px;
+  background-image: url("/patterns/islamic-lattice-white.webp");
+  background-size: 204px 202px;
   background-repeat: repeat;
 }
 
 .bg-islamic-pattern-on-dark {
-  background-image: url("/patterns/islamic-star-dark.svg");
-  background-size: 132px 132px;
+  background-image: url("/patterns/islamic-lattice-dark.webp");
+  background-size: 256px 254px;
   background-repeat: repeat;
 }
 
