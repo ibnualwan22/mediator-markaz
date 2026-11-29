@@ -774,7 +774,7 @@ export default function SpreadsheetPemberkasan({
                 <th className="hidden md:table-cell p-2 border-r border-primary-light/15 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[56px] min-w-[56px] max-w-[56px] sticky left-0 z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)] text-center">
                   No.
                 </th>
-                <th className="p-2 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[210px] md:min-w-[210px] md:max-w-[210px] sticky left-0 md:left-[56px] z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
+                <th className="p-2 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] sticky left-0 md:left-[56px] z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                   Nama
                 </th>
                 <th className="hidden md:table-cell p-2 border-r border-primary-light/15 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 min-w-[95px]">
@@ -837,7 +837,7 @@ export default function SpreadsheetPemberkasan({
                       {noUrut}
                     </td>
                     <td
-                      className="p-2 border-r border-primary-light/25 dark:border-gray-800 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[210px] md:min-w-[210px] md:max-w-[210px] sticky left-0 md:left-[56px] z-10 shadow-[2px_0_4px_rgba(0,0,0,0.06)]"
+                      className="p-2 border-r border-primary-light/25 dark:border-gray-800 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] sticky left-0 md:left-[56px] z-10 shadow-[2px_0_4px_rgba(0,0,0,0.06)]"
                       title={santri.namaLengkap}
                     >
                       <div className="font-semibold text-xs sm:text-sm text-text-primary dark:text-gray-100 whitespace-normal break-words leading-snug">
@@ -1167,7 +1167,7 @@ function DokumenStatsModal({
                     {idx + 1}.
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-sm text-text-primary dark:text-gray-100 truncate" title={s.namaLengkap}>
+                    <div className="font-bold text-sm text-text-primary dark:text-gray-100 whitespace-normal break-words leading-snug" title={s.namaLengkap}>
                       {s.namaLengkap}
                     </div>
                   </div>

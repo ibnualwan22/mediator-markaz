@@ -351,7 +351,7 @@ export default function SpreadsheetProgres({
                 <th className="hidden md:table-cell p-2.5 border-r border-primary-light/15 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[96px] min-w-[96px] max-w-[96px] sticky left-0 z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                   NIC
                 </th>
-                <th className="p-2.5 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[210px] md:min-w-[210px] md:max-w-[210px] sticky left-0 md:left-[96px] z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
+                <th className="p-2.5 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] sticky left-0 md:left-[96px] z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                   Nama
                 </th>
 
@@ -388,10 +388,10 @@ export default function SpreadsheetProgres({
                       {santri.nis}
                     </td>
                     <td
-                      className="p-2.5 border-r border-primary-light/25 dark:border-gray-800 sticky left-0 md:left-[96px] z-10 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[210px] md:min-w-[210px] md:max-w-[210px] shadow-[2px_0_4px_rgba(0,0,0,0.06)]"
+                      className="p-2.5 border-r border-primary-light/25 dark:border-gray-800 sticky left-0 md:left-[96px] z-10 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] shadow-[2px_0_4px_rgba(0,0,0,0.06)]"
                       title={santri.namaLengkap}
                     >
-                      <div className="font-semibold text-xs sm:text-sm text-text-primary dark:text-gray-100 truncate">
+                      <div className="font-semibold text-xs sm:text-sm text-text-primary dark:text-gray-100 whitespace-normal break-words leading-snug">
                         {santri.namaLengkap}
                       </div>
                       <div className="md:hidden font-mono text-[10px] text-primary dark:text-primary-light truncate">
@@ -653,7 +653,7 @@ function ProgresStatsModal({
                       {idx + 1}.
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-bold text-sm text-text-primary dark:text-gray-100 truncate" title={s.namaLengkap}>
+                      <div className="font-bold text-sm text-text-primary dark:text-gray-100 whitespace-normal break-words leading-snug" title={s.namaLengkap}>
                         {s.namaLengkap}
                       </div>
                       <div className="text-xs text-primary dark:text-primary-light font-mono font-medium mt-0.5">

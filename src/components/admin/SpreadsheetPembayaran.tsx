@@ -690,7 +690,7 @@ export default function SpreadsheetPembayaran({
 
                           {/* Header Row 2: Sub-columns */}
                           <tr className="text-text-secondary dark:text-gray-300 text-xs border-b border-primary-light/20 dark:border-gray-700">
-                            <th className="p-2 border-r border-primary-light/25 dark:border-gray-700 bg-white dark:bg-gray-900 w-[148px] min-w-[148px] max-w-[148px] md:w-[190px] md:min-w-[190px] md:max-w-[190px] sticky left-0 z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
+                            <th className="p-2 border-r border-primary-light/25 dark:border-gray-700 bg-white dark:bg-gray-900 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] sticky left-0 z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                               Nama
                             </th>
                             <th className="hidden md:table-cell p-2 border-r border-primary-light/15 dark:border-gray-700 bg-white dark:bg-gray-900 min-w-[92px]">
@@ -911,8 +911,8 @@ export default function SpreadsheetPembayaran({
                                 className="border-b border-primary-light/10 dark:border-gray-800 hover:bg-[#faf9f5] dark:hover:bg-gray-800/60 transition-colors group"
                               >
                                 {/* Fixed Left Info */}
-                                <td className="p-2 border-r border-primary-light/25 dark:border-gray-800 sticky left-0 z-10 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[190px] md:min-w-[190px] md:max-w-[190px] align-top shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
-                                  <div className="font-semibold text-text-primary dark:text-gray-100 text-xs sm:text-sm truncate" title={santri.namaLengkap}>
+                                <td className="p-2 border-r border-primary-light/25 dark:border-gray-800 sticky left-0 z-10 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] align-top shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
+                                  <div className="font-semibold text-text-primary dark:text-gray-100 text-xs sm:text-sm whitespace-normal break-words leading-snug" title={santri.namaLengkap}>
                                     {santri.namaLengkap}
                                   </div>
                                   <div className="md:hidden font-mono text-[10px] text-primary dark:text-primary-light truncate">

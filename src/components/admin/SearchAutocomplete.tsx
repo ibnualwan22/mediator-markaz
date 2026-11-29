@@ -208,7 +208,7 @@ export default function SearchAutocomplete({
                 >
                   <div className="flex justify-between items-start gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-medium text-text-primary dark:text-gray-100 line-clamp-2 leading-snug">
+                      <div className="text-sm font-medium text-text-primary dark:text-gray-100 whitespace-normal break-words leading-snug">
                         {santri.namaLengkap}
                       </div>
                       {santri.nis && (

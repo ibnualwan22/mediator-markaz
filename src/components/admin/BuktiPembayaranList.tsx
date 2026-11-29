@@ -282,7 +282,7 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
           >
             <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-primary-light/20">
               <div className="min-w-0">
-                <p className="font-semibold text-text-primary dark:text-gray-100 truncate">
+                <p className="font-semibold text-text-primary dark:text-gray-100 break-words">
                   {previewItem.namaLengkap} <span className="text-sm font-normal text-text-secondary">· {previewItem.noPendaftaran}</span>
                 </p>
                 <p className="text-xs text-text-secondary">Bukti transfer booking (Tahap 1) · {previewItem.gelombangNama}</p>

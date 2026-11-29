@@ -280,7 +280,7 @@ export default function SpreadsheetDarulLughoh({
               <th className="hidden md:table-cell p-2.5 border-r border-primary-light/15 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[96px] min-w-[96px] max-w-[96px] sticky left-0 z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                 NIC
               </th>
-              <th className="p-2.5 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[190px] md:min-w-[190px] md:max-w-[190px] sticky left-0 md:left-[96px] z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
+              <th className="p-2.5 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] sticky left-0 md:left-[96px] z-30 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                 Nama
               </th>
               <th className="p-2.5 border-r border-primary-light/25 dark:border-gray-700 bg-[#f4f2eb] dark:bg-gray-800 w-[115px] min-w-[115px] text-center">
@@ -319,10 +319,10 @@ export default function SpreadsheetDarulLughoh({
                   <td className="hidden md:table-cell p-2.5 border-r border-primary-light/15 dark:border-gray-800 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 font-mono font-bold text-primary dark:text-primary-light whitespace-nowrap w-[96px] min-w-[96px] max-w-[96px] sticky left-0 z-10 shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
                     {santri.nis}
                   </td>
-                  <td className="p-2.5 border-r border-primary-light/25 dark:border-gray-800 sticky left-0 md:left-[96px] z-10 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[190px] md:min-w-[190px] md:max-w-[190px] shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
-                    <div className="flex justify-between items-center gap-1.5 group/name w-full">
+                  <td className="p-2.5 border-r border-primary-light/25 dark:border-gray-800 sticky left-0 md:left-[96px] z-10 bg-white dark:bg-gray-900 group-hover:bg-[#faf9f5] dark:group-hover:bg-gray-800 w-[148px] min-w-[148px] max-w-[148px] md:w-[225px] md:min-w-[225px] md:max-w-[225px] shadow-[2px_0_4px_rgba(0,0,0,0.06)]">
+                    <div className="flex justify-between items-start gap-1.5 group/name w-full">
                       <div className="min-w-0 flex-1">
-                        <div className="font-semibold text-text-primary dark:text-gray-100 text-xs sm:text-sm truncate" title={santri.namaLengkap}>
+                        <div className="font-semibold text-text-primary dark:text-gray-100 text-xs sm:text-sm whitespace-normal break-words leading-snug" title={santri.namaLengkap}>
                           {santri.namaLengkap}
                         </div>
                         <div className="md:hidden font-mono text-[10px] text-primary dark:text-primary-light truncate">
