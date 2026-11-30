@@ -52,15 +52,31 @@ export async function verifySantri(santriId: string) {
   // Gabungkan format: [Gelombang(2)][Tanggal(6)][Urutan(3)]
   const generatedNis = `${kodeGelombang}${bagianTanggalLahir}${nomorUrut}`;
 
-  // Resolve default paket
+  // Resolve default paket — samakan urutan resolusi dengan
+  // resolveBiayaPendaftaran (src/lib/biayaPendaftaran.ts):
+  // 1) default milik periode gelombang santri, 2) default global,
+  // 3) paket pertama. Tanpa batasan periode, santri 2026/2027 bisa
+  // nyangkut di paket 2025/2026 karena kedua "Paket Reguler" sama-sama
+  // isDefault=true (temuan 30 Nov 2026: 34 santri kena).
   let paket = await prisma.paketPembayaran.findFirst({
-    where: { isDefault: true },
+    where: { periodeId: santri.gelombang.periodeId, isDefault: true },
     include: {
       tahapPaket: {
         include: { poinTahap: true }
       }
     }
   });
+
+  if (!paket) {
+    paket = await prisma.paketPembayaran.findFirst({
+      where: { isDefault: true },
+      include: {
+        tahapPaket: {
+          include: { poinTahap: true }
+        }
+      }
+    });
+  }
 
   if (!paket) {
     paket = await prisma.paketPembayaran.findFirst({
