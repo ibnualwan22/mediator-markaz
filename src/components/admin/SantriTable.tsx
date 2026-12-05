@@ -238,6 +238,7 @@ export default function SantriTable({
             type="button"
             onClick={handleExport}
             disabled={isExporting}
+            title="Export camaba aktif yang sudah lunas Tahap 1 (biaya pendaftaran/booking)"
             className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-colors text-xs sm:text-sm font-semibold whitespace-nowrap border ${
               isExporting
                 ? "bg-gray-300 dark:bg-gray-700 cursor-not-allowed text-gray-600 dark:text-gray-300 border-transparent"
