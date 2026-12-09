@@ -69,7 +69,7 @@ export default async function PendaftaranSuksesPage({ searchParams }: { searchPa
                 <span className="text-text-secondary">Status Pembayaran</span>
                 {adaBukti ? (
                   <span className="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">
-                    MENUNGGU KONFIRMASI
+                    BUKTI TERKIRIM
                   </span>
                 ) : (
                   <span className="px-3 py-1 bg-danger/10 text-danger text-xs font-bold rounded-full">
@@ -89,7 +89,7 @@ export default async function PendaftaranSuksesPage({ searchParams }: { searchPa
             {adaBukti ? (
               <div className="mt-8 p-4 bg-amber-50 rounded-xl border border-amber-200">
                 <p className="text-sm text-text-secondary">
-                  Bukti pembayaran Anda sudah kami terima dan sedang diverifikasi admin. Anda akan dihubungi via WhatsApp bila ada yang perlu dilengkapi.
+                  Bukti pembayaran Anda sudah kami terima. Pembayaran Anda akan dicatat setelah admin memeriksa transfer. Anda akan dihubungi via WhatsApp bila ada yang perlu dilengkapi.
                 </p>
               </div>
             ) : (

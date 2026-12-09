@@ -5,26 +5,6 @@ import Link from "next/link";
 import { Search, Filter, FileText, Eye, X } from "lucide-react";
 import VerifyButton from "./VerifyButton";
 
-function statusBadge(status: string | null) {
-  if (status === "DITERIMA")
-    return (
-      <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full">
-        Diterima
-      </span>
-    );
-  if (status === "DITOLAK")
-    return (
-      <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-bold rounded-full">
-        Ditolak
-      </span>
-    );
-  return (
-    <span className="px-2 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full">
-      Menunggu Konfirmasi
-    </span>
-  );
-}
-
 export default function PendaftaranTable({
   pendaftarList,
   gelombangList,
@@ -176,7 +156,6 @@ export default function PendaftaranTable({
                             }
                           />
                         )}
-                        {statusBadge(s.buktiPembayaranStatus)}
                       </div>
                     ) : (
                       <span className="text-text-secondary dark:text-gray-500 text-xs italic">
@@ -195,8 +174,6 @@ export default function PendaftaranTable({
                       <VerifyButton
                         santriId={s.id}
                         isVerified={s.isVerified}
-                        buktiPembayaranStatus={s.buktiPembayaranStatus}
-                        hasBuktiPembayaran={!!s.fileBuktiPembayaran}
                       />
                     </div>
                   </td>

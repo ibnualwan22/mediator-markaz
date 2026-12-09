@@ -99,17 +99,13 @@ export async function verifySantri(santriId: string) {
         const poin = tahap.poinTahap[p];
         const nominalActive = (tahap.isIjazahBased && isAgama && poin.nominalIjazah !== null) ? poin.nominalIjazah : poin.nominal;
         
-        // Auto-pay Tahap 1 Poin 1 (Booking Rp 1.000.000) — HANYA bila bukti
-        // transfernya sudah DITERIMA admin. Bila bukti masih menunggu /
-        // ditolak (atau belum ada), tagihan booking dibuat BELUM lunas dan
-        // menunggu konfirmasi di halaman Pembayaran.
+        // Tagihan booking (Tahap 1 Poin 1) selalu dibuat BELUM lunas saat
+        // verifikasi. Tidak ada lagi auto-lunas dari status bukti bayar:
+        // verifikasi hanya ada satu (isVerified), dan lunas ditentukan
+        // dari record PembayaranSantri — dicatat lewat halaman Pembayaran
+        // setelah admin memeriksa bukti transfer.
         let nominalDibayar = 0;
         let isLunas = nominalActive === 0 && !poin.isBebas;
-
-        if (t === 0 && p === 0 && santri.buktiPembayaranStatus === "DITERIMA") {
-          nominalDibayar = nominalActive;
-          isLunas = true; // Full bayar booking
-        }
 
         pembayaranRecords.push({
           santriId,

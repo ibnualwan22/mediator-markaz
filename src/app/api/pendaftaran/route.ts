@@ -131,11 +131,11 @@ export async function POST(req: Request) {
       fileIjazah: body.fileIjazah || null,
       fileTranskrip: body.fileTranskrip || null,
 
-      // Bukti transfer booking (wajib di Step 4). Status awal menunggu
-      // konfirmasi admin; tagihan booking baru auto-lunas saat verifikasi
-      // bila status ini sudah DITERIMA.
+      // Bukti transfer booking (wajib di Step 4). File bukti disimpan
+      // sebagai referensi; tidak ada lagi status verifikasi bukti.
+      // Verifikasi hanya ada satu (isVerified di halaman Pendaftaran
+      // Camaba). Tagihan booking dicatat lunas lewat halaman Pembayaran.
       fileBuktiPembayaran: body.fileBuktiPembayaran || null,
-      buktiPembayaranStatus: body.fileBuktiPembayaran ? ("MENUNGGU_VERIFIKASI" as const) : null,
 
       nomorPaspor: body.nomorPaspor || null,
       kantorPenerbitPaspor: body.kantorPenerbitPaspor || null,

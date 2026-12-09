@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { CheckCircle2, XCircle, MessageCircle, ExternalLink, FileText, X, Loader2 } from "lucide-react";
-import { konfirmasiBuktiPembayaran, tolakBuktiPembayaran } from "@/app/admin/(dashboard)/pembayaran/actions";
+import { CheckCircle2, MessageCircle, ExternalLink, FileText, X, Loader2 } from "lucide-react";
+import { konfirmasiPembayaranBooking } from "@/app/admin/(dashboard)/pembayaran/actions";
 import Swal from "sweetalert2";
 
 export type BuktiPembayaranItem = {
@@ -13,21 +13,12 @@ export type BuktiPembayaranItem = {
   gelombangNama: string;
   isVerified: boolean;
   fileBuktiPembayaran: string;
-  buktiPembayaranStatus: string | null;
   createdAt: string; // ISO
   bookingStatus: "LUNAS" | "BELUM" | "TANPA_TAGIHAN";
   bookingNominal: number | null;
 };
 
 const fmt = (num: number) => `Rp ${num.toLocaleString("id-ID")}`;
-
-function statusBadge(status: string | null) {
-  if (status === "DITERIMA")
-    return <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full">Diterima</span>;
-  if (status === "DITOLAK")
-    return <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-bold rounded-full">Ditolak</span>;
-  return <span className="px-2 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full">Menunggu Konfirmasi</span>;
-}
 
 export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranItem[] }) {
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -40,8 +31,6 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
   const [previewType, setPreviewType] = useState<string | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewError, setPreviewError] = useState<string | null>(null);
-
-  const menunggu = items.filter((i) => i.buktiPembayaranStatus !== "DITERIMA" && i.buktiPembayaranStatus !== "DITOLAK").length;
 
   const closePreview = useCallback(() => {
     setPreviewUrl((prev) => {
@@ -88,49 +77,26 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
     };
   }, [previewItem, closePreview]);
 
-  const handleKonfirmasi = async (item: BuktiPembayaranItem) => {
+  // Mencatat tagihan booking sebagai LUNAS setelah admin memeriksa bukti
+  // transfer. Bukan verifikasi bukti: tidak ada status terima/tolak.
+  const handleTandaiLunas = async (item: BuktiPembayaranItem) => {
     const confirm = await Swal.fire({
-      title: "Konfirmasi Bukti Pembayaran?",
-      text: `Konfirmasi bukti pembayaran ${item.namaLengkap} (${item.noPendaftaran})? Tagihan booking akan ditandai LUNAS.`,
+      title: "Tandai Booking Lunas?",
+      text: `Tandai tagihan booking ${item.namaLengkap} (${item.noPendaftaran}) sebagai LUNAS? Pastikan transfer sudah diperiksa.`,
       icon: "question",
       showCancelButton: true,
       confirmButtonColor: "#4A7C59",
-      confirmButtonText: "Ya, Konfirmasi",
+      confirmButtonText: "Ya, Tandai Lunas",
       cancelButtonText: "Batal",
     });
     if (!confirm.isConfirmed) return;
     setBusyId(item.id);
     try {
-      const res = await konfirmasiBuktiPembayaran(item.id);
+      const res = await konfirmasiPembayaranBooking(item.id);
       if (!res.success) {
-        Swal.fire("Gagal", res.error || "Gagal mengonfirmasi bukti.", "error");
+        Swal.fire("Gagal", res.error || "Gagal menandai lunas.", "error");
       } else {
-        Swal.fire({ title: "Terkonfirmasi!", icon: "success", timer: 1600, showConfirmButton: false, toast: true, position: "top-end" });
-        if (previewItem?.id === item.id) closePreview();
-      }
-    } finally {
-      setBusyId(null);
-    }
-  };
-
-  const handleTolak = async (item: BuktiPembayaranItem) => {
-    const confirm = await Swal.fire({
-      title: "Tolak Bukti Pembayaran?",
-      text: `Tolak bukti pembayaran ${item.namaLengkap} (${item.noPendaftaran})? Camaba perlu dihubungi via WhatsApp untuk mengunggah ulang.`,
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#A63D40",
-      confirmButtonText: "Ya, Tolak",
-      cancelButtonText: "Batal",
-    });
-    if (!confirm.isConfirmed) return;
-    setBusyId(item.id);
-    try {
-      const res = await tolakBuktiPembayaran(item.id);
-      if (!res.success) {
-        Swal.fire("Gagal", res.error || "Gagal menolak bukti.", "error");
-      } else {
-        Swal.fire({ title: "Bukti Ditolak", icon: "info", timer: 1600, showConfirmButton: false, toast: true, position: "top-end" });
+        Swal.fire({ title: "Ditandai Lunas!", icon: "success", timer: 1600, showConfirmButton: false, toast: true, position: "top-end" });
         if (previewItem?.id === item.id) closePreview();
       }
     } finally {
@@ -140,10 +106,6 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
 
   if (items.length === 0) return null;
 
-  const previewIsMenunggu =
-    previewItem !== null &&
-    previewItem.buktiPembayaranStatus !== "DITERIMA" &&
-    previewItem.buktiPembayaranStatus !== "DITOLAK";
   const previewIsImage = previewType !== null && previewType.startsWith("image/");
 
   return (
@@ -153,20 +115,13 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
           <div>
             <h2 className="font-heading font-bold text-text-primary dark:text-gray-100">Bukti Transfer Booking (Tahap 1)</h2>
             <p className="text-xs text-text-secondary dark:text-gray-400 mt-0.5">
-              Bukti yang diunggah santri di form pendaftaran. Klik gambar untuk pratinjau; konfirmasi setelah memeriksa transfer ke BRI 055501049030500.
+              Bukti yang diunggah santri di form pendaftaran (referensi). Klik gambar untuk pratinjau; tandai lunas setelah memeriksa transfer ke BRI 055501049030500.
             </p>
           </div>
-          {menunggu > 0 && (
-            <span className="px-3 py-1 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full whitespace-nowrap">
-              {menunggu} menunggu
-            </span>
-          )}
         </div>
 
         <div className="divide-y divide-primary-light/10 dark:divide-gray-800">
           {items.map((item) => {
-            const isMenunggu =
-              item.buktiPembayaranStatus !== "DITERIMA" && item.buktiPembayaranStatus !== "DITOLAK";
             const busy = busyId === item.id;
             const thumbBroken = thumbFailed.has(item.id);
             return (
@@ -209,7 +164,6 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
                     {!item.isVerified && (
                       <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-bold rounded-full">Belum terverifikasi</span>
                     )}
-                    {statusBadge(item.buktiPembayaranStatus)}
                   </div>
                   <p className="text-xs text-text-secondary mt-1">
                     Diunggah {new Date(item.createdAt).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
@@ -240,25 +194,15 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
                   >
                     <MessageCircle size={14} /> WA Santri
                   </a>
-                  {isMenunggu && (
-                    <>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => handleKonfirmasi(item)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50"
-                      >
-                        <CheckCircle2 size={14} /> {busy ? "Memproses…" : "Konfirmasi"}
-                      </button>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => handleTolak(item)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors disabled:opacity-50"
-                      >
-                        <XCircle size={14} /> Tolak
-                      </button>
-                    </>
+                  {item.bookingStatus === "BELUM" && (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => handleTandaiLunas(item)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                    >
+                      <CheckCircle2 size={14} /> {busy ? "Memproses…" : "Tandai Lunas"}
+                    </button>
                   )}
                 </div>
               </div>
@@ -333,23 +277,15 @@ export default function BuktiPembayaranList({ items }: { items: BuktiPembayaranI
               >
                 <ExternalLink size={14} /> Buka di Drive
               </a>
-              {previewIsMenunggu && (
+              {previewItem.bookingStatus === "BELUM" && (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     disabled={busyId === previewItem.id}
-                    onClick={() => handleTolak(previewItem)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors disabled:opacity-50"
-                  >
-                    <XCircle size={14} /> Tolak
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busyId === previewItem.id}
-                    onClick={() => handleKonfirmasi(previewItem)}
+                    onClick={() => handleTandaiLunas(previewItem)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50"
                   >
-                    <CheckCircle2 size={14} /> {busyId === previewItem.id ? "Memproses…" : "Konfirmasi"}
+                    <CheckCircle2 size={14} /> {busyId === previewItem.id ? "Memproses…" : "Tandai Lunas"}
                   </button>
                 </div>
               )}

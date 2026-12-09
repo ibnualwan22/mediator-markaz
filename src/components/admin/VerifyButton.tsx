@@ -8,13 +8,9 @@ import Swal from "sweetalert2";
 export default function VerifyButton({
   santriId,
   isVerified,
-  buktiPembayaranStatus,
-  hasBuktiPembayaran,
 }: {
   santriId: string;
   isVerified: boolean;
-  buktiPembayaranStatus?: string | null;
-  hasBuktiPembayaran?: boolean;
 }) {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -28,17 +24,8 @@ export default function VerifyButton({
   }
 
   const handleVerify = async () => {
-    let alertText = "Tindakan ini akan membuat NIC baru untuk camaba ini.";
-    if (hasBuktiPembayaran === false) {
-      alertText =
-        "Camaba ini belum mengunggah bukti pembayaran. Verifikasi tetap membuat NIC baru, tetapi tagihan booking Tahap 1 tidak akan ditandai lunas. Lanjutkan verifikasi?";
-    } else if (buktiPembayaranStatus === "DITOLAK") {
-      alertText =
-        "Bukti pembayaran camaba ini DITOLAK. Verifikasi tetap membuat NIC baru, tetapi tagihan booking Tahap 1 tidak akan ditandai lunas. Lanjutkan verifikasi?";
-    } else if (buktiPembayaranStatus && buktiPembayaranStatus !== "DITERIMA") {
-      alertText =
-        "Bukti pembayaran camaba ini masih menunggu konfirmasi. Verifikasi tetap membuat NIC baru, tetapi tagihan booking Tahap 1 tidak akan ditandai lunas sampai bukti dikonfirmasi di halaman Pembayaran. Lanjutkan verifikasi?";
-    }
+    const alertText =
+      "Tindakan ini akan membuat NIC baru untuk camaba ini. Tagihan booking Tahap 1 dicatat lunas lewat halaman Pembayaran setelah admin memeriksa bukti transfer.";
 
     const confirmRes = await Swal.fire({
       title: "Verifikasi Camaba?",

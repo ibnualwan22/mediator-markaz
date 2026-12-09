@@ -438,11 +438,12 @@ export async function changePaketSantri(santriId: string, paketPembayaranId: str
   return { success: true };
 }
 
-// ============ BUKTI PEMBAYARAN BOOKING (TAHAP 1) ============
+// ============ PEMBAYARAN BOOKING (TAHAP 1) ============
 // Bukti transfer manual yang diunggah santri di Step 4 form pendaftaran.
-// Konfirmasi di sini menandai bukti DITERIMA dan melunasi tagihan booking
-// bila tagihannya sudah ada (santri terverifikasi). Bila tagihan belum ada,
-// verifikasi nanti akan auto-lunas karena status bukti sudah DITERIMA.
+// Konfirmasi di sini HANYA mencatat tagihan booking sebagai LUNAS bila
+// tagihannya sudah ada (santri terverifikasi). Tidak ada lagi status
+// verifikasi bukti (DITERIMA/DITOLAK/MENUNGGU_VERIFIKASI): verifikasi
+// hanya ada satu, yaitu isVerified di halaman Pendaftaran Camaba.
 
 // Tagihan booking = poin pertama tahap pertama dari paket santri.
 async function findTagihanBooking(santriId: string) {
@@ -467,16 +468,14 @@ async function findTagihanBooking(santriId: string) {
   });
 }
 
-export async function konfirmasiBuktiPembayaran(santriId: string) {
+// Mencatat tagihan booking (Tahap 1) sebagai LUNAS setelah admin memeriksa
+// bukti transfer yang diunggah santri. Bukan verifikasi bukti: tidak ada
+// status yang diset, hanya record PembayaranSantri yang ditandai lunas.
+export async function konfirmasiPembayaranBooking(santriId: string) {
   const santri = await prisma.santri.findUnique({ where: { id: santriId } });
   if (!santri || !santri.fileBuktiPembayaran) {
     return { success: false, error: "Santri atau bukti pembayaran tidak ditemukan." };
   }
-
-  await prisma.santri.update({
-    where: { id: santriId },
-    data: { buktiPembayaranStatus: "DITERIMA" },
-  });
 
   const tagihan = await findTagihanBooking(santriId);
   if (tagihan && !tagihan.isLunas) {
@@ -494,17 +493,3 @@ export async function konfirmasiBuktiPembayaran(santriId: string) {
   return { success: true };
 }
 
-export async function tolakBuktiPembayaran(santriId: string) {
-  const santri = await prisma.santri.findUnique({ where: { id: santriId } });
-  if (!santri || !santri.fileBuktiPembayaran) {
-    return { success: false, error: "Santri atau bukti pembayaran tidak ditemukan." };
-  }
-
-  await prisma.santri.update({
-    where: { id: santriId },
-    data: { buktiPembayaranStatus: "DITOLAK" },
-  });
-
-  revalidatePath("/admin/pembayaran");
-  return { success: true };
-}
