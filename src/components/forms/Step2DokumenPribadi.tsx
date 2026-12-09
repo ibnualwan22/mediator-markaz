@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { UploadCloud, Info } from "lucide-react";
+import { MAX_UPLOAD_SIZE } from "@/lib/uploadValidation";
 
 type UploadField = 'fileAkteLahir' | 'fileKtp' | 'fileKK' | 'filePasFoto' | 'filePaspor';
 
@@ -98,9 +99,8 @@ export default function Step2DokumenPribadi({
       return;
     }
 
-    const maxSize = 10 * 1024 * 1024;
-    if (file.size > maxSize) {
-      alert(`Ukuran file terlalu besar. Maksimal 10MB.`);
+    if (file.size > MAX_UPLOAD_SIZE) {
+      alert(`Ukuran file terlalu besar. Maksimal 4 MB. Silakan kompres/perkecil file terlebih dahulu.`);
       return;
     }
 
@@ -194,7 +194,7 @@ export default function Step2DokumenPribadi({
     label: string,
     opts: { required?: boolean; accept?: string; hint?: string; notice?: string } = {}
   ) => {
-    const { required = true, accept = ".pdf,image/jpeg,image/jpg", hint = "(Format PDF/JPG. Maksimal 10MB)", notice } = opts;
+    const { required = true, accept = ".pdf,image/jpeg,image/jpg", hint = "(Format PDF/JPG. Maksimal 4MB)", notice } = opts;
     const pending = selectedFile[field];
     const pendingPreview = previewUrl[field];
     const pendingSize = pending ? formatSize(pending.size) : "";
@@ -296,7 +296,7 @@ export default function Step2DokumenPribadi({
         {renderUploadBox('fileKK', 'Scan Kartu Keluarga (KK)')}
         {renderUploadBox('filePasFoto', 'Pas Foto (Background Putih)', {
           accept: "image/jpeg,image/jpg",
-          hint: "(Hanya format JPG. Maksimal 10MB)",
+          hint: "(Hanya format JPG. Maksimal 4MB)",
           notice: "Pas foto wajib menggunakan background putih.",
         })}
         {renderUploadBox('filePaspor', 'Scan Paspor', { 

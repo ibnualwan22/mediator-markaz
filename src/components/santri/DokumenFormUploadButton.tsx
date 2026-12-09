@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { UploadCloud, Loader2 } from "lucide-react";
 import Swal from "sweetalert2";
+import { MAX_UPLOAD_SIZE } from "@/lib/uploadValidation";
 import { useRouter } from "next/navigation";
 
 // Tombol upload untuk dokumen FORM di portal santri (seksi Dokumen
@@ -18,8 +19,8 @@ export default function DokumenFormUploadButton({ field, label, hasFile }: { fie
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 50 * 1024 * 1024) { // max 50MB
-      Swal.fire("Gagal", "Ukuran dokumen maksimal 50MB.", "error");
+    if (file.size > MAX_UPLOAD_SIZE) {
+      Swal.fire("Gagal", "Ukuran file maksimal 4 MB. Silakan kompres/perkecil file terlebih dahulu.", "error");
       return;
     }
 

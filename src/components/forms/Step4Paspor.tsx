@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { UploadCloud, AlertCircle } from "lucide-react";
+import { MAX_UPLOAD_SIZE } from "@/lib/uploadValidation";
 
 export default function Step4Paspor({
   initialData,
@@ -34,9 +35,8 @@ export default function Step4Paspor({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const maxSize = 5 * 1024 * 1024;
-    if (file.size > maxSize) {
-      alert(`Ukuran file terlalu besar. Maksimal 5MB.`);
+    if (file.size > MAX_UPLOAD_SIZE) {
+      alert(`Ukuran file terlalu besar. Maksimal 4 MB. Silakan kompres/perkecil file terlebih dahulu.`);
       return;
     }
 
@@ -172,7 +172,7 @@ export default function Step4Paspor({
             <div className="space-y-3 md:col-span-2 mt-2">
               <label className="text-sm font-medium text-text-secondary block">
                 File Paspor <span className="text-danger">*</span>
-                <span className="block font-normal text-xs mt-1">(Format PDF/JPG. Maksimal 5MB)</span>
+                <span className="block font-normal text-xs mt-1">(Format PDF/JPG. Maksimal 4MB)</span>
               </label>
               <div className="border-2 border-dashed border-primary-light/50 rounded-xl p-6 text-center hover:bg-primary-bg transition-colors">
                 {formData.filePaspor ? (

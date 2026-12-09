@@ -9,6 +9,7 @@ import SearchAutocomplete from "@/components/admin/SearchAutocomplete";
 import SalinLaporanButton from "@/components/admin/SalinLaporanButton";
 import { formatLaporanPerItem, formatLaporanGlobal, labelKonteksLaporan } from "@/lib/laporanBelum";
 import Swal from "sweetalert2";
+import { MAX_UPLOAD_SIZE } from "@/lib/uploadValidation";
 import { useModalBehavior } from "./useModalBehavior";
 
 export default function SpreadsheetPemberkasan({
@@ -181,6 +182,11 @@ export default function SpreadsheetPemberkasan({
       if (!file) return;
       e.target.value = "";
 
+      if (file.size > MAX_UPLOAD_SIZE) {
+        Swal.fire("Gagal", "Ukuran file maksimal 4 MB. Silakan kompres/perkecil file terlebih dahulu.", "error");
+        return;
+      }
+
       addLoading(recordId);
       try {
         const formData = new FormData();
@@ -250,6 +256,11 @@ export default function SpreadsheetPemberkasan({
       const file = e.target.files?.[0];
       if (!file) return;
       e.target.value = "";
+
+      if (file.size > MAX_UPLOAD_SIZE) {
+        Swal.fire("Gagal", "Ukuran file maksimal 4 MB. Silakan kompres/perkecil file terlebih dahulu.", "error");
+        return;
+      }
 
       const cellKey = `${santriId}:${field}`;
       addLoading(cellKey);

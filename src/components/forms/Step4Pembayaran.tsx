@@ -4,7 +4,7 @@ import { UploadCloud } from "lucide-react";
 // Batas upload yang berlaku di hosting live saat ini (Vercel, Serverless
 // Function 4,5 MB). Dipakai di sini supaya santri tidak gagal diam-diam
 // saat mengunggah bukti — batas ini hilang setelah hosting pindah ke VPS.
-const MAX_BUKTI_SIZE = 4.5 * 1024 * 1024;
+const MAX_BUKTI_SIZE = 4 * 1024 * 1024; // 4MB — diselaraskan dengan batas upload lain (di bawah payload Vercel ~4,5 MB)
 
 export default function Step4Pembayaran({
   initialData,
@@ -82,7 +82,7 @@ export default function Step4Pembayaran({
     e.target.value = "";
 
     if (file.size > MAX_BUKTI_SIZE) {
-      alert("Ukuran file terlalu besar. Maksimal 4,5 MB — silakan kompres dulu (mis. foto bukti transfer dari galeri biasanya cukup kecil).");
+      alert("Ukuran file terlalu besar. Maksimal 4 MB — silakan kompres dulu (mis. foto bukti transfer dari galeri biasanya cukup kecil).");
       return;
     }
 

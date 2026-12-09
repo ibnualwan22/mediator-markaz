@@ -38,7 +38,7 @@ export default async function AdminPemberkasanPage({ searchParams }: { searchPar
     ]
   });
 
-  const santriList = selectedGelombangId ? await prisma.santri.findMany({
+  let santriList = selectedGelombangId ? await prisma.santri.findMany({
     where: {
       isVerified: true,
       isWithdrawn: false,
@@ -57,41 +57,55 @@ export default async function AdminPemberkasanPage({ searchParams }: { searchPar
     }
   }) : [];
 
-  if (santriList.length > 0) {
-    santriList.sort((a, b) => {
-      const getNo = (s: any) => s.nomorUrut ? parseInt(s.nomorUrut) || 9999 : (s.nis ? parseInt(s.nis.slice(-3)) || 9999 : 9999);
-      return getNo(a) - getNo(b);
-    });
-  }
-
-  // Auto-sync missing PemberkasanSantri records without requiring manual action
+  // Auto-sync missing PemberkasanSantri records without requiring manual action.
+  // createMany memakai skipDuplicates supaya dua render yang berkejaran
+  // tidak gagal unique violation (@@unique santriId+itemPemberkasanId) —
+  // gagalnya itu sebelumnya muncul sebagai React error #441 saat render
+  // ulang halaman setelah hapus dokumen.
   if (items.length > 0 && santriList.length > 0) {
     const bulkInsertData: any[] = [];
     santriList.forEach(santri => {
       const existingItemIds = new Set(santri.pemberkasan.map(p => p.itemPemberkasanId));
       items.forEach(item => {
         if (!existingItemIds.has(item.id)) {
-          // Fake a CUID for the memory injection so React rendering doesn't choke on missing id
-          const mockId = Math.random().toString(36).substring(7);
-          const newKesan = {
-            id: mockId,
-            santriId: santri.id,
-            itemPemberkasanId: item.id,
-            sudahDikumpulkan: false,
-            catatan: null
-          };
           bulkInsertData.push({ santriId: santri.id, itemPemberkasanId: item.id, sudahDikumpulkan: false });
-          // Inject into memory exactly what react expects
-          santri.pemberkasan.push(newKesan as any); 
         }
       });
     });
 
     if (bulkInsertData.length > 0) {
       await prisma.pemberkasanSantri.createMany({
-        data: bulkInsertData
+        data: bulkInsertData,
+        skipDuplicates: true,
+      });
+      // Ambil ulang supaya record yang baru dibuat tampil dengan ID asli
+      // dari DB — klien tidak boleh menerima ID yang tidak ada di database.
+      santriList = await prisma.santri.findMany({
+        where: {
+          isVerified: true,
+          isWithdrawn: false,
+          gelombangId: selectedGelombangId === "all" ? undefined : selectedGelombangId,
+          gelombang: selectedGelombangId === "all" ? { periodeId: selectedPeriodeId } : undefined,
+          OR: [
+            { namaLengkap: { contains: query, mode: 'insensitive' } },
+            { nis: { contains: query, mode: 'insensitive' } }
+          ]
+        },
+        include: {
+          pemberkasan: true,
+          gelombang: {
+            include: { periode: true }
+          }
+        }
       });
     }
+  }
+
+  if (santriList.length > 0) {
+    santriList.sort((a, b) => {
+      const getNo = (s: any) => s.nomorUrut ? parseInt(s.nomorUrut) || 9999 : (s.nis ? parseInt(s.nis.slice(-3)) || 9999 : 9999);
+      return getNo(a) - getNo(b);
+    });
   }
 
   return (

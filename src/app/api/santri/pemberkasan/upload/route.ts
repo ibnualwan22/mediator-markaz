@@ -41,7 +41,7 @@ export async function POST(req: Request) {
 
     if (file.size > MAX_UPLOAD_SIZE) {
       return NextResponse.json(
-        { error: "Ukuran file maksimal 10MB." },
+        { error: "Ukuran file maksimal 4MB." },
         { status: 400 }
       );
     }

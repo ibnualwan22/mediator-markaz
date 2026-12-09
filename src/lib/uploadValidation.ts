@@ -7,7 +7,7 @@
 // pun signature di bawah sehingga otomatis ditolak — termasuk SVG yang
 // lolos dari cek `image/*` karena MIME-nya memang `image/svg+xml`.
 
-export const MAX_UPLOAD_SIZE = 10 * 1024 * 1024; // 10MB
+export const MAX_UPLOAD_SIZE = 4 * 1024 * 1024; // 4MB — di bawah batas payload Vercel (~4,5 MB) supaya upload tidak gagal "Failed to fetch"
 
 export type DetectedFileType = "jpeg" | "png" | "webp" | "pdf";
 
@@ -77,7 +77,7 @@ export function validateUploadBuffer(
     return { ok: false, error: "File kosong." };
   }
   if (buffer.length > MAX_UPLOAD_SIZE) {
-    return { ok: false, error: "Ukuran file maksimal 10MB." };
+    return { ok: false, error: "Ukuran file maksimal 4MB." };
   }
   const detected = detectFileType(buffer);
   if (!detected) {

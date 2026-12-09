@@ -114,7 +114,12 @@ export async function updateStatusPemberkasan(id: string, status: string, catata
 export async function updateFileUrl(id: string, fileUrl: string | null) {
   if (fileUrl === null) {
     const record = await prisma.pemberkasanSantri.findUnique({ where: { id } });
-    if (record?.fileUrl) {
+    if (!record) {
+      // Record sudah tidak ada — anggap sudah terhapus, jangan throw.
+      revalidatePath(`/admin/pemberkasan`);
+      return;
+    }
+    if (record.fileUrl) {
        const match = record.fileUrl.match(/\/d\/([a-zA-Z0-9_-]+)\//);
        if (match) {
            await deleteFileFromDrive(match[1]).catch(e => console.error("Drive delete error", e));
@@ -161,6 +166,11 @@ export async function updateSantriDokumenForm(
   }
   if (fileUrl === null) {
     const santri = await prisma.santri.findUnique({ where: { id: santriId } });
+    if (!santri) {
+      // Santri sudah tidak ada — anggap sudah terhapus.
+      revalidatePath("/admin/pemberkasan");
+      return { success: true };
+    }
     const oldUrl = (santri as any)?.[field] as string | null | undefined;
     if (oldUrl) {
       const match = oldUrl.match(/\/d\/([a-zA-Z0-9_-]+)\//);
