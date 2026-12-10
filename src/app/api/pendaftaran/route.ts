@@ -82,6 +82,26 @@ export async function POST(req: Request) {
       }
     }
 
+    // Dokumen wajib: Pas Foto dan Akte Lahir harus diunggah.
+    // (Dulu penegak server-side-nya hanya constraint NOT NULL di DB,
+    // yang sudah dilonggarkan supaya admin bisa menghapus file yang
+    // salah upload. Validasi ini memastikan pendaftaran baru tetap
+    // tidak bisa lolos tanpa kedua dokumen ini, walau API dipanggil
+    // langsung tanpa lewat form.)
+    const DOKUMEN_WAJIB: { field: string; label: string }[] = [
+      { field: "fileAkteLahir", label: "Akte Lahir" },
+      { field: "filePasFoto", label: "Pas Foto" },
+    ];
+    for (const { field, label } of DOKUMEN_WAJIB) {
+      const v = body[field];
+      if (typeof v !== "string" || v.trim() === "") {
+        return NextResponse.json(
+          { error: `${label} wajib diunggah. Silakan unggah ${label} terlebih dahulu.` },
+          { status: 400 }
+        );
+      }
+    }
+
     // Normalisasi nomor WA ke format 628xxx (untuk otomatisasi).
     // Terima 08xxx, 628xxx, +628xxx, dengan/tanpa spasi & strip.
     const normalizePhone = (phone: any): string => {

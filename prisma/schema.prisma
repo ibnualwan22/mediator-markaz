@@ -87,10 +87,10 @@ model Santri {
   noWaWali          String
 
   // Dokumen
-  fileAkteLahir     String           // Cloudinary URL
+  fileAkteLahir     String?          // Cloudinary URL
   fileKtp           String?          // Google Drive URL
   fileKK            String?          // Google Drive URL - Scan Kartu Keluarga
-  filePasFoto       String           // Dokumen resmi (syarat)
+  filePasFoto       String?          // Dokumen resmi (syarat)
   fotoProfil        String?          // Foto profil portal kasual
 
   // Akademik
